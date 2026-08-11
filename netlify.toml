@@ -1,0 +1,12 @@
+[build]
+  command = "cd web && npm install && npm run build"
+  publish = "web/dist"
+  functions = "web/netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
