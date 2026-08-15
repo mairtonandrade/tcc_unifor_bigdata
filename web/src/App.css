@@ -376,6 +376,7 @@ th {
   max-width: min(100%, 1280px);
 }
 
+.assistant-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
