@@ -268,7 +268,7 @@ export function AssistentePage() {
           >
             <textarea
               rows={2}
-              placeholder="Ex.: Quais trechos do plano de Flávio Bolsonaro falam de economia ou inflação?"
+              placeholder="Ex.: Compare as propostas de saúde e emprego dos candidatos à presidência"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               onKeyDown={(e) => {
