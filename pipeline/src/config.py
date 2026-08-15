@@ -27,8 +27,11 @@ SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
-# Repositório oficial de dados abertos do TSE (candidatos — atualizar URL do ciclo 2026 quando disponível)
 TSE_CANDIDATOS_ZIP_URL = os.getenv(
     "TSE_CANDIDATOS_ZIP_URL",
-    "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip",
+    "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2026.zip",
+)
+TSE_BENS_ZIP_URL = os.getenv(
+    "TSE_BENS_ZIP_URL",
+    "https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_2026.zip",
 )

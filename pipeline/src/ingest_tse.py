@@ -8,10 +8,14 @@ def normalize_cargo(ds_cargo: str) -> str:
     mapping = {
         "PRESIDENTE": "PRESIDENTE",
         "PRESIDENTE DA REPÚBLICA": "PRESIDENTE",
-        "VICE-PRESIDENTE": "PRESIDENTE",
+        "VICE-PRESIDENTE": "VICE_PRESIDENTE",
         "GOVERNADOR": "GOVERNADOR",
-        "VICE-GOVERNADOR": "GOVERNADOR",
+        "VICE-GOVERNADOR": "VICE_GOVERNADOR",
         "SENADOR": "SENADOR",
+        "1º SUPLENTE": "SUPLENTE",
+        "2º SUPLENTE": "SUPLENTE",
+        "1° SUPLENTE": "SUPLENTE",
+        "2° SUPLENTE": "SUPLENTE",
         "DEPUTADO FEDERAL": "DEPUTADO_FEDERAL",
         "DEPUTADO ESTADUAL": "DEPUTADO_ESTADUAL",
         "DEPUTADO DISTRITAL": "DEPUTADO_ESTADUAL",
@@ -28,6 +32,10 @@ def filter_mvp_scope(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
         cargo = normalize_cargo(cargo_raw)
         is_president = cargo == "PRESIDENTE"
         is_ce = uf == "CE"
+        # BR.csv do TSE traz Presidente com SG_UF=BR; alguns dumps usam DF/BR
+        if is_president and uf in {"BR", "DF", ""}:
+            uf = "BR"
+            is_president = True
         if is_president or (is_ce and cargo in {
             "GOVERNADOR",
             "SENADOR",

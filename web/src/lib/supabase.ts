@@ -77,11 +77,29 @@ export async function fetchRegras(): Promise<RegraTse[]> {
 }
 
 export async function fetchPropostas(sq: string) {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('fato_proposta')
+      .select('titulo,texto,fonte_url,tema')
+      .eq('sq_candidato', sq)
+    if (!error && data?.length) return data
+  }
   const seed = await loadSeed()
   return (seed.propostas ?? []).filter((p) => p.sq_candidato === sq)
 }
 
 export async function fetchBens(sq: string) {
+  if (supabase) {
+    const { data, error } = await supabase
+      .from('fato_bem')
+      .select('tipo,descricao,valor')
+      .eq('sq_candidato', sq)
+    if (!error && data?.length) return data as Array<{
+      tipo: string | null
+      descricao: string | null
+      valor: number
+    }>
+  }
   const seed = await loadSeed()
   return (seed.bens ?? []).filter((b) => b.sq_candidato === sq)
 }

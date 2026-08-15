@@ -16,29 +16,32 @@ export function HomePage() {
   }, {})
 
   const partidos = new Set(rows.map((r) => r.partido_sigla).filter(Boolean)).size
+  const comProposta = rows.filter((r) =>
+    ['ok', 'external_web', 'wikipedia_context'].includes(r.enrichment_status || ''),
+  ).length
 
   return (
     <div className="page">
       <section className="hero-block">
-        <p className="eyebrow">Gestão Analítica · Medalhão de dados</p>
-        <h1>Escolha informada para as Eleições 2026 no Ceará</h1>
+        <p className="eyebrow">TCC UNIFOR · Medalhão · TSE 2026</p>
+        <h1>Urna Analítica para o Ceará</h1>
         <p className="lede">
-          Explore candidatos, partidos, patrimônio declarado e propostas. Use o assistente
-          para cruzar suas prioridades com o perfil dos candidatos.
+          Dados públicos de candidatos, patrimônio e propostas — organizados para apoiar uma
+          escolha mais informada, sem substituir as urnas nem o TSE.
         </p>
         <div className="cta-row">
           <Link className="btn primary" to="/candidatos">
-            Ver candidatos
+            Explorar candidatos
           </Link>
           <Link className="btn ghost" to="/assistente">
-            Assistente GPT
+            Abrir assistente
           </Link>
         </div>
       </section>
 
       <section className="stat-grid">
         <article>
-          <span>Candidatos (MVP)</span>
+          <span>Candidatos na base</span>
           <strong>{rows.length}</strong>
         </article>
         <article>
@@ -46,13 +49,17 @@ export function HomePage() {
           <strong>{partidos}</strong>
         </article>
         <article>
-          <span>Cargos cobertos</span>
+          <span>Com material de proposta</span>
+          <strong>{comProposta}</strong>
+        </article>
+        <article>
+          <span>Cargos</span>
           <strong>{Object.keys(byCargo).length}</strong>
         </article>
       </section>
 
       <section className="panel">
-        <h2>Por cargo</h2>
+        <h2>Navegar por cargo</h2>
         <ul className="cargo-list">
           {Object.entries(byCargo).map(([cargo, n]) => (
             <li key={cargo}>
